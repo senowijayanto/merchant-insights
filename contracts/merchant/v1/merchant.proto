@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package merchant.v1;
+
+option go_package = "github.com/merchant-insights/merchant-api/gen/merchant/v1;merchantv1";
+
+import "google/protobuf/timestamp.proto";
+
+// MerchantService dipakai ai-service sebagai "tool" untuk mengambil data merchant.
+// Draft untuk minggu 3: aturan kompatibilitas ada di AGENTS.md.
+service MerchantService {
+  rpc GetMerchant(GetMerchantRequest) returns (GetMerchantResponse);
+  rpc GetSalesSummary(GetSalesSummaryRequest) returns (GetSalesSummaryResponse);
+}
+
+message Merchant {
+  int64 id = 1;
+  string name = 2;
+  string city = 3;
+  string category = 4;
+}
+
+message GetMerchantRequest {
+  int64 merchant_id = 1;
+}
+
+message GetMerchantResponse {
+  Merchant merchant = 1;
+}
+
+message GetSalesSummaryRequest {
+  int64 merchant_id = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+  // Jumlah menu terlaris yang dikembalikan, default 5.
+  int32 top_items_limit = 4;
+}
+
+message TopItem {
+  int64 menu_item_id = 1;
+  string name = 2;
+  int64 quantity_sold = 3;
+  int64 revenue_idr = 4;
+}
+
+message GetSalesSummaryResponse {
+  int64 transaction_count = 1;
+  int64 revenue_idr = 2;
+  repeated TopItem top_items = 3;
+  // Jam tersibuk (0-23, waktu lokal merchant).
+  int32 peak_hour = 4;
+}

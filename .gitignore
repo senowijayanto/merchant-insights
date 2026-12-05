@@ -1,0 +1,20 @@
+# env & secrets
+.env
+*.pem
+
+# Go
+/bin/
+*.test
+coverage.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

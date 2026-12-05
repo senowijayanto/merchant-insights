@@ -1,0 +1,10 @@
+# Minggu 3: `buf generate` menghasilkan kode Go ke merchant-api.
+# Plugin Python bisa ditambahkan saat ai-service mulai memakai gRPC.
+version: v2
+plugins:
+  - remote: buf.build/protocolbuffers/go
+    out: ../services/merchant-api/gen
+    opt: paths=source_relative
+  - remote: buf.build/grpc/go
+    out: ../services/merchant-api/gen
+    opt: paths=source_relative
