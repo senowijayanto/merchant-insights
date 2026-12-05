@@ -35,11 +35,13 @@ jobs:
 
   contracts:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: bufbuild/buf-action@v1
         with:
           input: contracts
-          format: false
-          # Aktifkan setelah main punya versi kontrak pertama:
+          format: true
           breaking: false
+          pr_comment: false

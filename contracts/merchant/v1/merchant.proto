@@ -2,9 +2,9 @@ syntax = "proto3";
 
 package merchant.v1;
 
-option go_package = "github.com/merchant-insights/merchant-api/gen/merchant/v1;merchantv1";
-
 import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/merchant-insights/merchant-api/gen/merchant/v1;merchantv1";
 
 // MerchantService dipakai ai-service sebagai "tool" untuk mengambil data merchant.
 // Draft untuk minggu 3: aturan kompatibilitas ada di AGENTS.md.
